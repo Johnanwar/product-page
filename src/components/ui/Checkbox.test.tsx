@@ -11,4 +11,9 @@ describe('Checkbox', () => {
     await userEvent.click(screen.getByLabelText('Accept'));
     expect(onChange).toHaveBeenCalled();
   });
+
+  it('falls back to name when id is omitted', () => {
+    render(<Checkbox name="terms" label="Terms" />);
+    expect(screen.getByLabelText('Terms')).toHaveAttribute('id', 'terms');
+  });
 });

@@ -1,4 +1,5 @@
 import { EasyOrdersProductResponse } from 'features/product/api/product.types';
+import { RelatedProductItem } from 'features/product/data/relatedProducts';
 import { GalleryImage, Product } from 'features/product/types';
 
 export function mapEasyOrdersProduct(
@@ -94,4 +95,44 @@ export function getProductRating(product: Product): number | null {
   if (!reviews?.length) return null;
   const sum = reviews.reduce((acc, item) => acc + (item.rating || 0), 0);
   return sum / reviews.length;
+}
+
+export function mapToRelatedProductItem(
+  product: Product,
+  brandFallback = ''
+): RelatedProductItem {
+  const payable =
+    product.sale_price > 0 && product.sale_price < product.price
+      ? product.sale_price
+      : product.price;
+  const rating = getProductRating(product);
+
+  return {
+    id: product.id,
+    slug: product.slug,
+    brand: getProductBrand(product, brandFallback),
+    name: product.name,
+    price: payable,
+    rating: rating ?? 0,
+    soldCount: 0,
+    image: product.thumb,
+  };
+}
+
+export function normalizeProductList(payload: unknown): EasyOrdersProductResponse[] {
+  if (Array.isArray(payload)) {
+    return payload as EasyOrdersProductResponse[];
+  }
+
+  if (payload && typeof payload === 'object') {
+    const record = payload as Record<string, unknown>;
+    if (Array.isArray(record.data)) {
+      return record.data as EasyOrdersProductResponse[];
+    }
+    if (Array.isArray(record.products)) {
+      return record.products as EasyOrdersProductResponse[];
+    }
+  }
+
+  return [];
 }

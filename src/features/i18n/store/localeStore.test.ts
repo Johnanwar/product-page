@@ -13,5 +13,8 @@ describe('localeStore', () => {
 
     useLocaleStore.getState().setLocale('en');
     expect(useLocaleStore.getState().dir).toBe('ltr');
+
+    useLocaleStore.getState().setLocale('xx' as never);
+    expect(useLocaleStore.getState().dir).toBe('ltr');
   });
 });

@@ -4,6 +4,8 @@ import {
   getProductRating,
   mapEasyOrdersProduct,
   mapProductGallery,
+  mapToRelatedProductItem,
+  normalizeProductList,
 } from 'features/product/api/product.mapper';
 import { makeApiProduct, makeProduct } from 'test-utils/fixtures';
 
@@ -106,5 +108,21 @@ describe('product.mapper', () => {
     expect(getProductRating(product)).toBe(4);
     expect(getProductRating(makeProduct({ reviews: null }))).toBeNull();
     expect(getProductRating(makeProduct({ reviews: [] }))).toBeNull();
+  });
+
+  it('maps related product cards and list payloads', () => {
+    const related = mapToRelatedProductItem(makeProduct({ sale_price: 80 }));
+    expect(related.price).toBe(80);
+    expect(related.brand).toBe('Women');
+    expect(related.rating).toBe(4);
+
+    expect(normalizeProductList([makeApiProduct()])).toHaveLength(1);
+    expect(
+      normalizeProductList({ data: [makeApiProduct()] })
+    ).toHaveLength(1);
+    expect(
+      normalizeProductList({ products: [makeApiProduct()] })
+    ).toHaveLength(1);
+    expect(normalizeProductList({ message: 'success' })).toEqual([]);
   });
 });

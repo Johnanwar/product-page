@@ -18,11 +18,31 @@ describe('VariationSelector', () => {
       />
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'black' }));
+    await userEvent.click(screen.getByRole('radio', { name: 'black' }));
     expect(onSelect).toHaveBeenCalledWith('color', 'black');
 
-    await userEvent.click(screen.getByRole('button', { name: '42' }));
+    await userEvent.click(screen.getByRole('radio', { name: '42' }));
     expect(onSelect).toHaveBeenCalledWith('size', '42');
+  });
+
+  it('moves selection with arrow keys', async () => {
+    const onSelect = jest.fn();
+    const product = makeProduct();
+
+    renderWithProviders(
+      <VariationSelector
+        product={product}
+        selected={{ color: 'brown', size: '40' }}
+        onSelect={onSelect}
+        isOptionAvailable={() => true}
+      />
+    );
+
+    const brown = screen.getByRole('radio', { name: 'brown' });
+    brown.focus();
+    await userEvent.keyboard('{ArrowRight}');
+
+    expect(onSelect).toHaveBeenCalledWith('color', 'black');
   });
 
   it('renders color swatches for hex type', async () => {
@@ -55,7 +75,7 @@ describe('VariationSelector', () => {
       />
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'red' }));
+    await userEvent.click(screen.getByRole('radio', { name: 'red' }));
     expect(onSelect).toHaveBeenCalledWith('color', 'red');
   });
 });

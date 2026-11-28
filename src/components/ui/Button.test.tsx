@@ -19,5 +19,21 @@ describe('Button', () => {
       </Button>
     );
     expect(screen.getByRole('button', { name: 'Busy' })).toBeDisabled();
+
+    rerender(
+      <Button variant="ghost" type="submit">
+        Ghost
+      </Button>
+    );
+    expect(screen.getByRole('button', { name: 'Ghost' })).toHaveAttribute(
+      'type',
+      'submit'
+    );
+
+    rerender(<Button>Default</Button>);
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveAttribute(
+      'type',
+      'button'
+    );
   });
 });

@@ -29,7 +29,11 @@ export function CartDrawer() {
       <div className="fixed inset-0 flex justify-end">
         <DialogPanel className="flex h-full w-full max-w-md flex-col bg-surface shadow-xl transition data-[closed]:translate-x-full rtl:data-[closed]:-translate-x-full">
           <div className="flex items-center justify-between border-b border-dashed border-border px-4 py-4 sm:px-5">
-            <DialogTitle className="text-base font-semibold text-text">
+            <DialogTitle
+              className="text-base font-semibold text-text"
+              aria-live="polite"
+              aria-atomic="true"
+            >
               {t('cart.title')}
               {count > 0 ? ` (${count})` : ''}
             </DialogTitle>

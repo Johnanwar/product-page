@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Navigate } from 'react-router-dom';
 import { Breadcrumbs } from 'components/layout/Breadcrumbs';
 import { ProductActions } from 'components/product/ProductActions';
 import { ProductDescription } from 'components/product/ProductDescription';
@@ -7,7 +8,6 @@ import { ProductInfo } from 'components/product/ProductInfo';
 import { ProductPrice } from 'components/product/ProductPrice';
 import { QuantitySelector } from 'components/product/QuantitySelector';
 import { VariationSelector } from 'components/product/VariationSelector';
-import { Button } from 'components/ui/Button';
 import { Skeleton } from 'components/ui/Skeleton';
 import { useCartStore } from 'features/cart/store/cartStore';
 import {
@@ -23,10 +23,11 @@ import {
 } from 'features/product/utils/availability';
 import { buildGalleryImages } from 'features/product/utils/gallery';
 import { useTranslation } from 'features/i18n/hooks/useTranslation';
+import { useWishlistStore } from 'features/wishlist/store/wishlistStore';
 
 export function ProductDetailsSection() {
   const { t } = useTranslation();
-  const { data: product, isLoading, isError, refetch, isFetching } = useProduct();
+  const { data: product, isLoading, isError } = useProduct();
   const defaultSelection = useMemo(
     () => (product ? getDefaultSelection(product) : undefined),
     [product]
@@ -34,6 +35,10 @@ export function ProductDetailsSection() {
   const selection = useVariantSelection(product, defaultSelection);
   const addItem = useCartStore((state) => state.addItem);
   const openCart = useCartStore((state) => state.openCart);
+  const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const wishlistActive = useWishlistStore((state) =>
+    product ? state.items.some((item) => item.productId === product.id) : false
+  );
   const [showValidation, setShowValidation] = useState(false);
 
   const gallery = useMemo(
@@ -46,7 +51,7 @@ export function ProductDetailsSection() {
 
   if (isLoading) {
     return (
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="grid gap-8 md:grid-cols-2 md:gap-8 lg:gap-12">
         <Skeleton className="aspect-[4/5] w-full rounded-lg" />
         <div className="space-y-4">
           <Skeleton className="h-4 w-40" />
@@ -60,14 +65,7 @@ export function ProductDetailsSection() {
   }
 
   if (isError || !product || !selection.price) {
-    return (
-      <div className="rounded-lg border border-border p-6 text-center">
-        <p className="mb-4 text-sm text-text-secondary">{t('common.errorGeneric')}</p>
-        <Button variant="secondary" onClick={() => refetch()} disabled={isFetching}>
-          {t('common.retry')}
-        </Button>
-      </div>
-    );
+    return <Navigate to="/404" replace />;
   }
 
   const brand = getProductBrand(product, t('product.brandFallback'));
@@ -118,14 +116,26 @@ export function ProductDetailsSection() {
     openCart();
   };
 
+  const handleWishlist = () => {
+    toggleWishlist({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: selection.selectedColorImage || product.thumb,
+      unitPrice: selection.price?.payable ?? product.price,
+    });
+  };
+
   return (
     <div>
       <Breadcrumbs items={crumbs} />
 
-      <section className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <section className="grid gap-8 md:grid-cols-2 md:gap-8 lg:gap-12">
         <ProductGallery
           images={gallery}
           alt={product.name}
+          wishlistActive={wishlistActive}
+          onToggleWishlist={handleWishlist}
         />
 
         <div className="flex flex-col gap-5">

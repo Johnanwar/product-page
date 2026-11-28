@@ -66,18 +66,27 @@ describe('ProductGallery', () => {
       '/s1.jpg'
     );
 
-    await userEvent.click(screen.getByRole('button', { name: /share/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^share$/i }));
     expect(writeText).toHaveBeenCalled();
   });
 
-  it('uses native share when available and zooms on click', async () => {
+  it('uses native share when available and toggles wishlist', async () => {
     const share = jest.fn().mockResolvedValue(undefined);
+    const onToggleWishlist = jest.fn();
     Object.assign(navigator, { share });
 
-    render(<ProductGallery images={images} alt="Boot" />);
-    await userEvent.click(screen.getByRole('button', { name: /share/i }));
+    render(
+      <ProductGallery
+        images={images}
+        alt="Boot"
+        wishlistActive
+        onToggleWishlist={onToggleWishlist}
+      />
+    );
+    await userEvent.click(screen.getByRole('button', { name: /^share$/i }));
     expect(share).toHaveBeenCalled();
 
-    await userEvent.click(screen.getByRole('img', { name: 'Boot' }));
+    await userEvent.click(screen.getByRole('button', { name: /wishlist/i }));
+    expect(onToggleWishlist).toHaveBeenCalled();
   });
 });

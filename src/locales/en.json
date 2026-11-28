@@ -22,6 +22,13 @@
   "breadcrumb": {
     "home": "Homepage"
   },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "message": "The product or page you’re looking for isn’t available. It may have been moved, or the link might be incorrect.",
+    "backHome": "Back to homepage"
+  },
+
   "product": {
     "brandFallback": "John Lewis ANYDAY",
     "description": "Description:",
@@ -39,7 +46,15 @@
     "gallery": "Product images",
     "viewImage": "View image {{index}}",
     "prevImage": "Previous image",
-    "nextImage": "Next image"
+    "nextImage": "Next image",
+    "shareNative": "Share…",
+    "shareWhatsapp": "WhatsApp",
+    "copyLink": "Copy link",
+    "wishlistEmpty": "Your wishlist is empty.",
+
+    "clearWishlist": "Clear wishlist",
+    "addedToWishlist": "Added to wishlist",
+    "removedFromWishlist": "Removed from wishlist"
   },
   "cart": {
     "title": "Your Cart",

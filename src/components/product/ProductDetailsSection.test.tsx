@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Route, Routes } from 'react-router-dom';
 import { ProductDetailsSection } from 'components/product/ProductDetailsSection';
 import { useCartStore } from 'features/cart/store/cartStore';
 import { makeProduct } from 'test-utils/fixtures';
@@ -34,19 +35,24 @@ describe('ProductDetailsSection', () => {
     );
   });
 
-  it('shows error and retries', async () => {
-    const refetch = jest.fn();
+  it('redirects to 404 when product is missing', async () => {
     useProduct.mockReturnValue({
       data: undefined,
       isLoading: false,
       isError: true,
-      refetch,
+      refetch: jest.fn(),
       isFetching: false,
     });
 
-    renderWithProviders(<ProductDetailsSection />);
-    await userEvent.click(screen.getByRole('button', { name: /retry/i }));
-    expect(refetch).toHaveBeenCalled();
+    renderWithProviders(
+      <Routes>
+        <Route path="/products/:productSlug" element={<ProductDetailsSection />} />
+        <Route path="/404" element={<div>Not Found Page</div>} />
+      </Routes>,
+      { initialEntries: ['/products/missing'] }
+    );
+
+    expect(await screen.findByText('Not Found Page')).toBeInTheDocument();
   });
 
   it('adds product to cart', async () => {

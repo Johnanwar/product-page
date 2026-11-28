@@ -18,9 +18,16 @@ import { cn } from 'lib/cn';
 interface ProductGalleryProps {
   images: GalleryImage[];
   alt: string;
+  wishlistActive?: boolean;
+  onToggleWishlist?: () => void;
 }
 
-export function ProductGallery({ images, alt }: ProductGalleryProps) {
+export function ProductGallery({
+  images,
+  alt,
+  wishlistActive = false,
+  onToggleWishlist,
+}: ProductGalleryProps) {
   const { t } = useTranslation();
   const [index, setIndex] = useState(0);
   const [zooming, setZooming] = useState(false);
@@ -113,8 +120,16 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
           <GalleryIconButton label={t('common.share')} onClick={share}>
             <ShareIcon />
           </GalleryIconButton>
-          <GalleryIconButton label={t('common.wishlist')}>
-            <HeartIcon width={18} height={18} />
+          <GalleryIconButton
+            label={t('common.wishlist')}
+            pressed={wishlistActive}
+            onClick={onToggleWishlist}
+          >
+            <HeartIcon
+              width={18}
+              height={18}
+              className={cn(wishlistActive && 'fill-current text-black')}
+            />
           </GalleryIconButton>
         </div>
 
@@ -181,16 +196,19 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
 function GalleryIconButton({
   label,
   onClick,
+  pressed,
   children,
 }: {
   label: string;
   onClick?: () => void;
+  pressed?: boolean;
   children: ReactNode;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
+      aria-pressed={pressed}
       onClick={(event) => {
         event.stopPropagation();
         onClick?.();
