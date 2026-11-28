@@ -11,7 +11,7 @@ import {
   HeartIcon,
   ShareIcon,
 } from 'components/ui/icons';
-import { GalleryImage } from 'features/product/data/mainProduct';
+import { GalleryImage } from 'features/product/types';
 import { useTranslation } from 'features/i18n/hooks/useTranslation';
 import { cn } from 'lib/cn';
 

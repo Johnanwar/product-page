@@ -63,10 +63,10 @@ function VariationGroup({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-text">
-          {labelFallback}:
+        <p className="text-xl font-semibold text-text">
+        <span className="ms-1 font-medium text-text-muted">{formatLabel(labelFallback)}</span> :
           {selectedValue && (
-            <span className="ms-1 font-medium">{formatLabel(selectedValue)}</span>
+            <span className="ms-1  font-bold">{formatLabel(selectedValue)}</span>
           )}
         </p>
         {sizeChartLabel && (
@@ -96,13 +96,13 @@ function VariationGroup({
                 aria-label={prop.name}
                 onClick={() => onSelect(variation.name, prop.name)}
                 className={cn(
-                  'h-10 w-10 rounded-md border-2 p-0.5 transition sm:h-11 sm:w-11',
+                  'h-11 w-30 rounded-md border p-1 transition sm:h-12 sm:w-28',
                   selected ? 'border-black' : 'border-transparent',
                   !available && 'cursor-not-allowed opacity-40'
                 )}
               >
                 <span
-                  className="block h-full w-full rounded-[0.35rem] border border-border"
+                  className="block h-full w-full rounded-sm border border-border"
                   style={{ backgroundColor: prop.value }}
                 />
               </button>
@@ -119,17 +119,19 @@ function VariationGroup({
                 aria-label={prop.name}
                 onClick={() => onSelect(variation.name, prop.name)}
                 className={cn(
-                  'h-12 w-12 overflow-hidden rounded-md border-2 transition',
+                  'h-11 w-24 rounded-md border p-1 transition sm:h-12 sm:w-28',
                   selected ? 'border-black' : 'border-transparent',
                   !available && 'cursor-not-allowed opacity-40'
                 )}
               >
-                <img
-                  src={prop.value}
-                  alt={prop.name}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
+                <span className="block h-full w-full overflow-hidden rounded-sm border border-border">
+                  <img
+                    src={prop.value}
+                    alt={prop.name}
+                    className="h-full w-full object-contain"
+                    loading="lazy"
+                  />
+                </span>
               </button>
             );
           }
@@ -142,7 +144,7 @@ function VariationGroup({
               aria-pressed={selected}
               onClick={() => onSelect(variation.name, prop.name)}
               className={cn(
-                'min-w-12 rounded-md border px-4 py-2.5 text-sm font-medium transition',
+                'min-w-20 rounded-md border px-6 py-2.5 text-md font-semibold transition sm:min-w-20',
                 selected
                   ? 'border-black bg-bg-soft text-text'
                   : 'border-border bg-surface text-text hover:border-black/40',

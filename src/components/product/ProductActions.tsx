@@ -18,11 +18,11 @@ export function ProductActions({
   const { t } = useTranslation();
 
   return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="space-y-6">
+      <div className="flex gap-3">
         <Button
           variant="primary"
-          className="w-full"
+          className="min-w-0 flex-[1.65] text-base font-semibold"
           disabled={!canAddToCart}
           onClick={onAddToCart}
         >
@@ -30,7 +30,7 @@ export function ProductActions({
         </Button>
         <Button
           variant="secondary"
-          className="w-full border-border"
+          className="min-w-0 flex-1 border-border text-base font-medium"
           disabled={!canAddToCart}
           onClick={onCheckout}
         >
@@ -46,7 +46,7 @@ export function ProductActions({
 
       <AppLink
         to="/delivery-terms"
-        className="inline-block text-sm font-regular text-text-secondary underline underline-offset-2"
+        className="inline-block text-sm font-regular text-text-muted underline underline-offset-2"
       >
         {t('product.deliveryTerms')}
       </AppLink>

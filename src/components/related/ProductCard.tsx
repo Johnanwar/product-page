@@ -27,8 +27,8 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </div>
 
-      <h3 className="text-sm font-semibold text-text">{product.brand}</h3>
-      <p className="mt-1 text-lg font-semibold text-text">{format(product.price)}</p>
+      <h3 className="text-lg font-semibold text-text">{product.brand}</h3>
+      <p className="mt-1 text-xl font-semibold text-text">{format(product.price)}</p>
       <p className="mt-1 line-clamp-2 text-sm font-regular text-text-secondary">
         {product.name}
       </p>

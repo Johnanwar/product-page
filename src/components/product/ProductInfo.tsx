@@ -9,7 +9,7 @@ export function ProductInfo({ brand, title }: ProductInfoProps) {
       {brand && (
         <p className="text-sm font-regular text-text-secondary">{brand}</p>
       )}
-      <h1 className="text-2xl font-semibold leading-tight text-text sm:text-3xl">
+      <h1 className="text-sm font-medium leading-tight text-text-heading lg:text-4xl lg:font-semibold">
         {title}
       </h1>
     </div>

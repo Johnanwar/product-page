@@ -6,4 +6,4 @@ export const STORE_SLUG = process.env.REACT_APP_STORE_SLUG ?? 'clear-theme';
 export const PRODUCT_SLUG = process.env.REACT_APP_PRODUCT_SLUG ?? 'Sneakers12';
 
 export const DEFAULT_CURRENCY_ENV =
-  process.env.REACT_APP_DEFAULT_CURRENCY ?? 'GBP';
+  process.env.REACT_APP_DEFAULT_CURRENCY ?? 'EGP';

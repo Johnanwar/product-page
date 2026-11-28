@@ -6,5 +6,5 @@ export interface CurrencyOption {
   labelKey: string;
 }
 
-/** Design product prices are authored in GBP. */
-export const BASE_CURRENCY: CurrencyCode = 'GBP';
+/** EasyOrders product prices are treated as EGP by default. */
+export const BASE_CURRENCY: CurrencyCode = 'EGP';

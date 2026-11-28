@@ -27,16 +27,18 @@ export function ReviewsFilter({
 
   return (
     <aside className="rounded-lg border border-dashed border-border p-4 sm:p-5">
-      <h3 className="mb-4 text-base font-semibold text-text">
+      <h3 className="text-base font-semibold text-text">
         {t('reviews.filterTitle')}
       </h3>
+
+      <div className="my-4 border-t border-dashed border-border" />
 
       <FilterAccordion
         title={t('reviews.rating')}
         open={ratingOpen}
         onToggle={() => setRatingOpen((prev) => !prev)}
       >
-        <div className="space-y-3">
+        <div className="space-y-2.5 flex flex-col">
           {[5, 4, 3, 2, 1].map((rating) => (
             <Checkbox
               key={rating}
@@ -44,9 +46,9 @@ export function ReviewsFilter({
               checked={selectedRatings.includes(rating)}
               onChange={() => onToggleRating(rating)}
               label={
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 text-text-secondary">
                   <StarIcon width={14} height={14} className="text-rating" />
-                  <span className="font-medium">{rating}</span>
+                  <span className="font-semibold">{rating}</span>
                 </span>
               }
             />
@@ -61,7 +63,7 @@ export function ReviewsFilter({
         open={topicsOpen}
         onToggle={() => setTopicsOpen((prev) => !prev)}
       >
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {REVIEW_TOPICS.map((topic) => (
             <Checkbox
               key={topic}
@@ -69,7 +71,7 @@ export function ReviewsFilter({
               checked={selectedTopics.includes(topic)}
               onChange={() => onToggleTopic(topic)}
               label={
-                <span className="font-medium">
+                <span className="font-semibold text-text-secondary">
                   {t(`reviews.topicsList.${topic}`)}
                 </span>
               }
@@ -97,7 +99,7 @@ function FilterAccordion({
       <button
         type="button"
         onClick={onToggle}
-        className="mb-3 flex w-full items-center justify-between text-sm font-semibold text-text"
+        className="mb-3 flex w-full items-center justify-between text-base font-semibold text-text"
         aria-expanded={open}
       >
         {title}

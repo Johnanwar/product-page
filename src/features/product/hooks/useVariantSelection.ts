@@ -16,13 +16,15 @@ export function useVariantSelection(
     initialSelected ?? {}
   );
   const [quantity, setQuantity] = useState(1);
-  const [hydrated, setHydrated] = useState(false);
+  const [productId, setProductId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!product || hydrated || !initialSelected) return;
+    if (!product || !initialSelected) return;
+    if (productId === product.id) return;
     setSelected(initialSelected);
-    setHydrated(true);
-  }, [product, initialSelected, hydrated]);
+    setQuantity(1);
+    setProductId(product.id);
+  }, [product, initialSelected, productId]);
 
   const selectedVariant = useMemo(
     () => (product ? findVariant(product, selected) : null),

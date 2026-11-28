@@ -9,23 +9,20 @@
   --color-surface: #ffffff;
 
   --color-text: #000000;
-  --color-text-secondary: #141414;
-  --color-text-muted: #71717a;
+  --color-text-heading: #292929;
+  --color-text-secondary: #666666;
+  --color-text-muted: #8f8f8f;
   --color-text-inverse: #ffffff;
 
   --color-border: #e5e5e5;
-  --color-border-strong: #e4e4e7;
-  --color-border-dashed: #e5e7eb;
 
   --color-rating: #f59e0b;
-  --color-rating-strong: #f97316;
 
   --color-promo: #000000;
   --color-badge: #000000;
 
   /* Typography — Clash Grotesk (Regular 400 / Medium 500 / Semibold 600) */
   --font-sans: "Clash Grotesk", "Segoe UI", sans-serif;
-  --font-brand: "Clash Grotesk", "Segoe UI", sans-serif;
 
   --text-xs: 0.75rem; /* 12px */
   --text-sm: 0.875rem; /* 14px */

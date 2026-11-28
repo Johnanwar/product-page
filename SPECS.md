@@ -26,7 +26,7 @@ Build a production-quality **e-commerce product detail page** that:
 | Zustand + Immer | ✅ Installed + locale/currency/cart stores |
 | Headless UI | ✅ Installed (good for drawer/dialog) |
 | Testing Library | ✅ Installed |
-| React Query / SWR | ❌ Not installed yet |
+| React Query / SWR | ✅ TanStack Query + EasyOrders product API integrated |
 | E2E runner | ❌ Not installed |
 | App code | ✅ ProductPage shell (components return null until design phase) |
 | Design tokens / Figma | ✅ Screens captured; tokens in `src/styles/tokens.css` |

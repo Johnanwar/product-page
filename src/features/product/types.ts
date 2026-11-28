@@ -1,3 +1,9 @@
+export interface GalleryImage {
+  id: string;
+  thumb: string;
+  src: string;
+}
+
 export interface VariationProp {
   id: string;
   name: string;

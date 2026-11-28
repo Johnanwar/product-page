@@ -1,16 +1,13 @@
-import { Product } from 'features/product/types';
+import { GalleryImage, Product } from 'features/product/types';
+
+export type { GalleryImage };
 
 const asset = (fileName: string) =>
   `${process.env.PUBLIC_URL}/images/products/main-product/${encodeURIComponent(fileName)}`;
 
 const hq = (fileName: string) =>
-  `${process.env.PUBLIC_URL}/images/products/main-product/${encodeURIComponent(fileName)}`;
+  `${process.env.PUBLIC_URL}/images/products/main-product/hq/${encodeURIComponent(fileName)}`;
 
-export interface GalleryImage {
-  id: string;
-  thumb: string;
-  src: string;
-}
 
 /** Thumbs stay small exports; main viewer uses larger matched sources. */
 export const MAIN_PRODUCT_GALLERY: GalleryImage[] = [
