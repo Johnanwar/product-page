@@ -1,0 +1,43 @@
+import { act, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { CartDrawer } from 'components/cart/CartDrawer';
+import { useCartStore } from 'features/cart/store/cartStore';
+import { makeCartItem } from 'test-utils/fixtures';
+import { renderWithProviders } from 'test-utils/renderWithProviders';
+
+describe('CartDrawer', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    useCartStore.setState({ items: [], isOpen: false });
+  });
+
+  it('shows empty state', async () => {
+    renderWithProviders(<CartDrawer />);
+    act(() => {
+      useCartStore.getState().openCart();
+    });
+
+    expect(await screen.findByText(/your cart is empty/i)).toBeInTheDocument();
+  });
+
+  it('updates and removes items', async () => {
+    useCartStore.setState({
+      items: [makeCartItem({ quantity: 2, maxQuantity: 5 })],
+      isOpen: true,
+    });
+
+    renderWithProviders(<CartDrawer />);
+
+    expect(await screen.findByText('Test Product')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: /increase quantity/i }));
+    await waitFor(() => {
+      expect(useCartStore.getState().items[0].quantity).toBe(3);
+    });
+
+    await userEvent.click(screen.getByRole('button', { name: /remove/i }));
+    await waitFor(() => {
+      expect(useCartStore.getState().items).toHaveLength(0);
+    });
+  });
+});

@@ -22,6 +22,7 @@ module.exports = {
         },
         border: 'var(--color-border)',
         rating: 'var(--color-rating)',
+        stock: 'var(--color-stock)',
         promo: 'var(--color-promo)',
         badge: 'var(--color-badge)',
       },
