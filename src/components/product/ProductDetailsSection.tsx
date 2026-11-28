@@ -17,6 +17,10 @@ import {
 } from 'features/product/api/product.mapper';
 import { useProduct } from 'features/product/hooks/useProduct';
 import { useVariantSelection } from 'features/product/hooks/useVariantSelection';
+import {
+  isProductAvailable,
+  isVariantAvailable,
+} from 'features/product/utils/availability';
 import { buildGalleryImages } from 'features/product/utils/gallery';
 import { useTranslation } from 'features/i18n/hooks/useTranslation';
 
@@ -68,6 +72,9 @@ export function ProductDetailsSection() {
 
   const brand = getProductBrand(product, t('product.brandFallback'));
   const rating = getProductRating(product);
+  const inStock = selection.selectedVariant
+    ? isVariantAvailable(product, selection.selectedVariant)
+    : isProductAvailable(product);
 
   const crumbs = [
     { label: t('breadcrumb.home'), to: '/' },
@@ -122,7 +129,12 @@ export function ProductDetailsSection() {
         />
 
         <div className="flex flex-col gap-5">
-          <ProductInfo brand={brand} title={product.name} />
+          <ProductInfo
+            brand={brand}
+            title={product.name}
+            categories={product.categories}
+            inStock={inStock}
+          />
           <ProductPrice price={selection.price} rating={rating} />
           <ProductDescription html={product.description} />
           <VariationSelector
