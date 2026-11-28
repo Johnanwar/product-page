@@ -6,5 +6,5 @@ export interface CurrencyOption {
   labelKey: string;
 }
 
-/** API prices are treated as this base currency before conversion. */
-export const BASE_CURRENCY: CurrencyCode = 'EGP';
+/** Design product prices are authored in GBP. */
+export const BASE_CURRENCY: CurrencyCode = 'GBP';

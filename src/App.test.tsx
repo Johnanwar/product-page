@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders promo header and footer chrome', () => {
+test('renders promo header and footer chrome', async () => {
   render(<App />);
   expect(
     screen.getByText(/new season coming|موسم جديد/i)

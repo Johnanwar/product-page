@@ -22,6 +22,7 @@
     "home": "الرئيسية"
   },
   "product": {
+    "brandFallback": "جون لويس أني داي",
     "description": "الوصف:",
     "color": "اللون",
     "size": "المقاس",
@@ -33,7 +34,11 @@
     "inStock": "متوفر",
     "outOfStock": "غير متوفر",
     "selectOptions": "يرجى اختيار جميع الخيارات",
-    "addedToCart": "تمت الإضافة إلى السلة"
+    "addedToCart": "تمت الإضافة إلى السلة",
+    "gallery": "صور المنتج",
+    "viewImage": "عرض الصورة {{index}}",
+    "prevImage": "الصورة السابقة",
+    "nextImage": "الصورة التالية"
   },
   "cart": {
     "title": "سلتك",
@@ -59,7 +64,11 @@
     "withMedia": "مع صور وفيديو",
     "withDescription": "مع وصف",
     "helpful": "مفيد",
+    "notHelpful": "غير مفيد",
     "noReviews": "لا توجد تقييمات بعد",
+    "fromCount": "من {{count}} تقييم",
+    "pagination": "تصفح التقييمات",
+    "nextPage": "الصفحة التالية",
     "topicsList": {
       "quality": "جودة المنتج",
       "seller": "خدمات البائع",

@@ -10,7 +10,7 @@
     "closeMenu": "Close menu",
     "share": "Share",
     "viewAll": "View All",
-    "seeMore": "See More...",
+    "seeMore": "See More....",
     "loading": "Loading...",
     "retry": "Retry",
     "errorGeneric": "Something went wrong. Please try again."
@@ -22,6 +22,7 @@
     "home": "Homepage"
   },
   "product": {
+    "brandFallback": "John Lewis ANYDAY",
     "description": "Description:",
     "color": "Color",
     "size": "Size",
@@ -33,7 +34,11 @@
     "inStock": "In stock",
     "outOfStock": "Out of stock",
     "selectOptions": "Please select all options",
-    "addedToCart": "Added to cart"
+    "addedToCart": "Added to cart",
+    "gallery": "Product images",
+    "viewImage": "View image {{index}}",
+    "prevImage": "Previous image",
+    "nextImage": "Next image"
   },
   "cart": {
     "title": "Your Cart",
@@ -59,7 +64,11 @@
     "withMedia": "With Photo & Video",
     "withDescription": "With Description",
     "helpful": "Helpful",
+    "notHelpful": "Not helpful",
     "noReviews": "No reviews yet",
+    "fromCount": "from {{count}} reviews",
+    "pagination": "Reviews pagination",
+    "nextPage": "Next page",
     "topicsList": {
       "quality": "Product Quality",
       "seller": "Seller Services",

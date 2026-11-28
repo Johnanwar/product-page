@@ -111,3 +111,55 @@ export function CloseIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function ShareIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden {...base} {...props}>
+      <path d="M12 4v10" />
+      <path d="M8 8l4-4 4 4" />
+      <path d="M5 14v4.5A1.5 1.5 0 006.5 20h11a1.5 1.5 0 001.5-1.5V14" />
+    </svg>
+  );
+}
+
+export function ChevronUpIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden {...base} {...props}>
+      <path d="M6 15l6-6 6 6" />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden {...base} {...props}>
+      <path d="M15 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+export function StarIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden fill="currentColor" {...props}>
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.8 6.7 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5z" />
+    </svg>
+  );
+}
+
+export function ThumbUpIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden {...base} {...props}>
+      <path d="M8 11v9H5.5A1.5 1.5 0 014 18.5v-6A1.5 1.5 0 015.5 11H8z" />
+      <path d="M8 11l2.2-5.2A2 2 0 0112.1 4.5H12.5a1.5 1.5 0 011.5 1.7L13.5 11H19a2 2 0 011.9 2.5l-1.2 5A2 2 0 0117.8 20H8" />
+    </svg>
+  );
+}
+
+export function ThumbDownIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden {...base} {...props}>
+      <path d="M16 13V4h2.5A1.5 1.5 0 0120 5.5v6A1.5 1.5 0 0118.5 13H16z" />
+      <path d="M16 13l-2.2 5.2A2 2 0 0111.9 19.5H11.5a1.5 1.5 0 01-1.5-1.7L10.5 13H5a2 2 0 01-1.9-2.5l1.2-5A2 2 0 016.2 4H16" />
+    </svg>
+  );
+}
