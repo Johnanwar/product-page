@@ -26,9 +26,17 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
   const [zooming, setZooming] = useState(false);
   const [origin, setOrigin] = useState({ x: 50, y: 50 });
 
+  const leadSrc = images[0]?.src;
+
   useEffect(() => {
     if (index >= images.length) setIndex(0);
   }, [index, images.length]);
+
+  // Color change puts the selected image first — show it on the main stage
+  useEffect(() => {
+    setIndex(0);
+    setZooming(false);
+  }, [leadSrc]);
 
   if (!images.length) {
     return (

@@ -79,14 +79,22 @@ export function ProductDetailsSection() {
   ];
 
   const handleAdd = () => {
-    if (!selection.canAddToCart || !selection.selectedVariant || !selection.price) {
+    if (!selection.canAddToCart || !selection.price) {
       setShowValidation(true);
       return;
     }
 
+    if (product.variants.length > 0 && !selection.selectedVariant) {
+      setShowValidation(true);
+      return;
+    }
+
+    const stockCap = selection.selectedVariant?.quantity ?? product.quantity;
+    const maxQuantity = product.track_stock ? stockCap : 99;
+
     addItem({
       productId: product.id,
-      variantId: selection.selectedVariant.id,
+      variantId: selection.selectedVariant?.id ?? null,
       slug: product.slug,
       name: product.name,
       image: selection.selectedColorImage || product.thumb,
@@ -95,7 +103,7 @@ export function ProductDetailsSection() {
         ? selection.price.regular
         : undefined,
       quantity: selection.quantity,
-      maxQuantity: 99,
+      maxQuantity,
       selectedVariations: selection.selected,
     });
 

@@ -7,6 +7,7 @@ function App() {
     <AppProviders>
       <Routes>
         <Route path="/" element={<ProductPage />} />
+        <Route path="/products/:productSlug" element={<ProductPage />} />
         <Route path="*" element={<ProductPage />} />
       </Routes>
     </AppProviders>

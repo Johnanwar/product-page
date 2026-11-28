@@ -68,7 +68,7 @@ export function mapProductGallery(
   const unique = Array.from(new Set(urls.filter(Boolean)));
 
   return unique.map((src, index) => ({
-    id: `gallery-${index}`,
+    id: `gallery-${index}-${src}`,
     thumb: src,
     src,
   }));

@@ -49,13 +49,15 @@ export function useVariantSelection(
       product.variations.every((variation) => Boolean(selected[variation.name]))
   );
 
+  const requiresVariant = Boolean(product?.variants.length);
+
   const canAddToCart = Boolean(
     product &&
       isComplete &&
-      selectedVariant &&
-      isVariantAvailable(product, selectedVariant) &&
       isProductAvailable(product) &&
-      quantity > 0
+      quantity > 0 &&
+      (!requiresVariant ||
+        (selectedVariant && isVariantAvailable(product, selectedVariant)))
   );
 
   const setOption = (name: string, value: string) => {

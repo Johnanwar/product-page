@@ -14,7 +14,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <AppLink
-      to={product.href}
+      to={`/products/${product.slug}`}
       className="group flex min-w-[9.5rem] flex-1 flex-col no-underline sm:min-w-0"
     >
       <div className="mb-3 overflow-hidden rounded-lg bg-[#F3F3F3] aspect-[3/4]">
