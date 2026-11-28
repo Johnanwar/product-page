@@ -32,7 +32,7 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
 
   if (!images.length) {
     return (
-      <div className="aspect-[4/5] w-full rounded-lg bg-bg-soft" aria-hidden />
+      <div className="aspect-[4/5] w-full rounded-xl bg-bg-muted" aria-hidden />
     );
   }
 
@@ -72,68 +72,60 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
   };
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className="flex w-full flex-col gap-5">
       <div
-        className="flex items-stretch gap-3 outline-none"
+        className={cn(
+          'relative overflow-hidden rounded-xl bg-bg-white outline-none',
+          zooming ? 'cursor-zoom-out' : 'cursor-zoom-in'
+        )}
         tabIndex={0}
         role="region"
         aria-label={alt}
         onKeyDown={onKeyDown}
+        onMouseEnter={() => setZooming(true)}
+        onMouseLeave={() => setZooming(false)}
+        onMouseMove={onMouseMove}
+        onClick={() => setZooming((prev) => !prev)}
       >
-        {/* Main image — controls are outside, on the right */}
-        <div
-          className={cn(
-            'relative min-w-0 flex-1 overflow-hidden rounded-lg bg-[#F5F5F5]',
-            zooming ? 'cursor-zoom-out' : 'cursor-zoom-in'
-          )}
-          onMouseEnter={() => setZooming(true)}
-          onMouseLeave={() => setZooming(false)}
-          onMouseMove={onMouseMove}
-          onClick={() => setZooming((prev) => !prev)}
-        >
-          <div className="aspect-[4/5] w-full">
-            <img
-              key={current.id}
-              src={current.src}
-              alt={alt}
-              decoding="async"
-              className="h-full w-full object-contain transition-transform duration-150 ease-out"
-              style={{
-                transform: zooming ? 'scale(1.75)' : 'scale(1)',
-                transformOrigin: `${origin.x}% ${origin.y}%`,
-              }}
-            />
-          </div>
+        <div className="aspect-[4/5] w-full">
+          <img
+            key={current.id}
+            src={current.src}
+            alt={alt}
+            decoding="async"
+            className="h-full w-full object-contain transition-transform duration-150 ease-out"
+            style={{
+              transform: zooming ? 'scale(1.75)' : 'scale(1)',
+              transformOrigin: `${origin.x}% ${origin.y}%`,
+            }}
+          />
         </div>
 
-        {/* Right action column — not overlaid on the image */}
-        <div className="flex w-11 shrink-0 flex-col justify-between py-1 sm:w-12">
-          <div className="flex flex-col gap-2">
-            <GalleryIconButton label={t('common.share')} onClick={share}>
-              <ShareIcon />
+        <div className="absolute end-3 top-3 z-10 flex flex-col gap-2">
+          <GalleryIconButton label={t('common.share')} onClick={share}>
+            <ShareIcon />
+          </GalleryIconButton>
+          <GalleryIconButton label={t('common.wishlist')}>
+            <HeartIcon width={18} height={18} />
+          </GalleryIconButton>
+        </div>
+
+        {images.length > 1 && (
+          <div className="absolute bottom-3 end-3 z-10 flex flex-col gap-2">
+            <GalleryIconButton
+              label={t('product.prevImage')}
+              onClick={() => go(index - 1)}
+            >
+              <ChevronLeftIcon />
             </GalleryIconButton>
-            <GalleryIconButton label={t('common.wishlist')}>
-              <HeartIcon width={18} height={18} />
+            <GalleryIconButton
+              label={t('product.nextImage')}
+              onClick={() => go(index + 1)}
+            >
+              <ChevronRightIcon />
             </GalleryIconButton>
           </div>
-
-          {images.length > 1 && (
-            <div className="flex flex-col gap-2">
-              <GalleryIconButton
-                label={t('product.prevImage')}
-                onClick={() => go(index - 1)}
-              >
-                <ChevronLeftIcon />
-              </GalleryIconButton>
-              <GalleryIconButton
-                label={t('product.nextImage')}
-                onClick={() => go(index + 1)}
-              >
-                <ChevronRightIcon />
-              </GalleryIconButton>
-            </div>
-          )}
-        </div>
+        )}
       </div>
 
       {images.length > 1 && (
@@ -156,17 +148,19 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
                   setZooming(false);
                 }}
                 className={cn(
-                  'h-[5.5rem] w-[4.25rem] shrink-0 overflow-hidden rounded-lg bg-[#F5F5F5] transition sm:h-24 sm:w-20',
-                  selected ? 'ring-2 ring-black ring-offset-1' : 'ring-1 ring-border'
+                  'h-[5.25rem] w-[4.5rem] shrink-0 rounded-lg border p-1 transition sm:h-24 sm:w-20',
+                  selected ? 'border-black' : 'border-transparent'
                 )}
               >
-                <img
-                  src={image.thumb}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
+                <span className="block h-full w-full overflow-hidden rounded-md bg-bg-muted">
+                  <img
+                    src={image.thumb}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </span>
               </button>
             );
           })}
@@ -189,8 +183,11 @@ function GalleryIconButton({
     <button
       type="button"
       aria-label={label}
-      onClick={onClick}
-      className="flex h-10 w-10 items-center justify-center rounded-md bg-[#F3F3F3] text-text transition hover:bg-[#E8E8E8] sm:h-11 sm:w-11"
+      onClick={(event) => {
+        event.stopPropagation();
+        onClick?.();
+      }}
+      className="flex h-10 w-10 items-center justify-center rounded-lg bg-bg-muted text-text transition hover:bg-[#E8E8E8] sm:h-11 sm:w-11"
     >
       {children}
     </button>
