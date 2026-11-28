@@ -11,11 +11,17 @@ describe('useMoney', () => {
   it('formats and switches currency', () => {
     const { result } = renderHook(() => useMoney());
     expect(result.current.format(100)).toMatch(/^E£/);
+    expect(result.current.format(100, 'USD')).toMatch(/^\$/);
 
     act(() => {
       result.current.setCurrency('USD');
     });
     expect(result.current.currency).toBe('USD');
     expect(result.current.format(100)).toMatch(/^\$/);
+
+    act(() => {
+      useCurrencyStore.setState({ currency: 'NOPE' as never });
+    });
+    expect(result.current.symbol).toBeTruthy();
   });
 });

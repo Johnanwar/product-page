@@ -7,6 +7,8 @@ export * from './data/mainProduct';
 export * from './data/relatedProducts';
 export * from './data/reviewsData';
 export * from './hooks/useProduct';
+export * from './hooks/useRelatedProducts';
+export * from './hooks/usePopularProducts';
 export * from './hooks/useVariantSelection';
 export * from './utils/gallery';
 export * from './utils/price';

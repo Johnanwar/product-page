@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AppLink } from 'components/ui/AppLink';
 import { BagIcon } from 'components/ui/icons';
 import {
   selectCartItemCount,
@@ -14,7 +15,6 @@ interface CartIconButtonProps {
 export function CartIconButton({ className }: CartIconButtonProps) {
   const { t } = useTranslation();
   const count = useCartStore(selectCartItemCount);
-  const openCart = useCartStore((state) => state.openCart);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -22,11 +22,10 @@ export function CartIconButton({ className }: CartIconButtonProps) {
   }, []);
 
   return (
-    <button
-      type="button"
-      onClick={openCart}
+    <AppLink
+      to="/cart"
       className={cn(
-        'relative inline-flex items-center justify-center text-text',
+        'relative inline-flex items-center justify-center text-text no-underline',
         className
       )}
       aria-label={t('common.cart')}
@@ -37,6 +36,6 @@ export function CartIconButton({ className }: CartIconButtonProps) {
           {count > 99 ? '99+' : count}
         </span>
       )}
-    </button>
+    </AppLink>
   );
 }

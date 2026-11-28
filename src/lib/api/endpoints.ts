@@ -5,5 +5,6 @@ export const apiEndpoints = {
   products: {
     bySlug: (storeSlug: string, productSlug: string) =>
       `products/slug/${storeSlug}/${productSlug}`,
+    list: 'external-apps/products',
   },
 } as const;

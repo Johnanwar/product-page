@@ -17,6 +17,7 @@
     "react-dom": "^19.3.1",
     "react-router-dom": "^6.30.6",
     "react-scripts": "5.0.1",
+    "react-share": "^6.1.0",
     "typescript": "^4.9.5",
     "web-vitals": "^2.1.4",
     "zustand": "^5.1.0"
@@ -45,6 +46,7 @@
       "!src/features/product/api/fetchProduct.ts",
       "!src/features/cart/types.ts",
       "!src/features/product/types.ts",
+      "!src/features/wishlist/types.ts",
       "!src/components/ui/icons.tsx"
     ],
     "coverageThreshold": {

@@ -2,6 +2,7 @@ import { CartItem as CartItemType } from 'features/cart/types';
 import { useCartStore } from 'features/cart/store/cartStore';
 import { useMoney } from 'features/currency/hooks/useMoney';
 import { useTranslation } from 'features/i18n/hooks/useTranslation';
+import { useSpinButtonKeys } from 'hooks/useSpinButtonKeys';
 
 interface CartItemProps {
   item: CartItemType;
@@ -14,6 +15,20 @@ export function CartItem({ item }: CartItemProps) {
   const removeItem = useCartStore((state) => state.removeItem);
 
   const variationLabel = Object.values(item.selectedVariations).join(' / ');
+  const min = 1;
+  const max =
+    typeof item.maxQuantity === 'number' ? item.maxQuantity : 99;
+
+  const setQuantity = (next: number) => {
+    updateQuantity(item.lineId, next);
+  };
+
+  const onSpinKeyDown = useSpinButtonKeys({
+    value: item.quantity,
+    min,
+    max,
+    onChange: setQuantity,
+  });
 
   return (
     <article className="flex gap-3 border-b border-dashed border-border py-4 last:border-b-0">
@@ -42,28 +57,38 @@ export function CartItem({ item }: CartItemProps) {
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2">
-          <div className="inline-flex items-center overflow-hidden rounded-md border border-border">
+          <div
+            className="inline-flex items-center overflow-hidden rounded-md border border-border"
+            role="group"
+            aria-label={`${t('cart.quantity')}: ${item.name}`}
+          >
             <button
               type="button"
               className="flex h-8 w-8 items-center justify-center text-sm disabled:opacity-40"
               aria-label={t('cart.decrease')}
-              disabled={item.quantity <= 1}
-              onClick={() => updateQuantity(item.lineId, item.quantity - 1)}
+              disabled={item.quantity <= min}
+              onClick={() => setQuantity(item.quantity - 1)}
             >
               −
             </button>
-            <span className="min-w-8 text-center text-sm font-medium tabular-nums">
+            <span
+              role="spinbutton"
+              tabIndex={0}
+              aria-valuemin={min}
+              aria-valuemax={max}
+              aria-valuenow={item.quantity}
+              aria-label={t('cart.quantity')}
+              className="min-w-8 text-center text-sm font-medium tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+              onKeyDown={onSpinKeyDown}
+            >
               {item.quantity}
             </span>
             <button
               type="button"
               className="flex h-8 w-8 items-center justify-center text-sm disabled:opacity-40"
               aria-label={t('cart.increase')}
-              disabled={
-                typeof item.maxQuantity === 'number' &&
-                item.quantity >= item.maxQuantity
-              }
-              onClick={() => updateQuantity(item.lineId, item.quantity + 1)}
+              disabled={item.quantity >= max}
+              onClick={() => setQuantity(item.quantity + 1)}
             >
               +
             </button>

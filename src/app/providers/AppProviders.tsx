@@ -1,6 +1,7 @@
 import { PropsWithChildren, useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';
+import { Toast } from 'components/ui/Toast';
 import { useLocaleStore } from 'features/i18n/store/localeStore';
 
 function DocumentLocaleSync({ children }: PropsWithChildren) {
@@ -30,7 +31,10 @@ export function AppProviders({ children }: PropsWithChildren) {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <DocumentLocaleSync>{children}</DocumentLocaleSync>
+        <DocumentLocaleSync>
+          {children}
+          <Toast />
+        </DocumentLocaleSync>
       </BrowserRouter>
     </QueryClientProvider>
   );

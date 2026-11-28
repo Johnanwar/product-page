@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { BrandLogo } from 'components/layout/BrandLogo';
 import { CartIconButton } from 'components/cart/CartIconButton';
+import { WishlistIconButton } from 'components/wishlist/WishlistIconButton';
+import { AppLink } from 'components/ui/AppLink';
 import {
   CloseIcon,
   ChevronDownIcon,
-  HeartIcon,
   MenuIcon,
   SearchIcon,
   UserIcon,
@@ -66,19 +67,12 @@ export function Header() {
             {t('common.signIn')}
           </button>
 
-          <button
-            type="button"
-            className="text-text"
-            aria-label={t('common.wishlist')}
-          >
-            <HeartIcon />
-          </button>
-
+          <WishlistIconButton />
           <CartIconButton />
         </nav>
 
         {/* Mobile actions */}
-        <div className="flex items-center gap-4 md:hidden">
+        <div className="flex items-center gap-3 md:hidden">
           <button
             type="button"
             className="text-text"
@@ -86,6 +80,7 @@ export function Header() {
           >
             <SearchIcon />
           </button>
+          <WishlistIconButton />
           <CartIconButton />
           <button
             type="button"
@@ -136,8 +131,16 @@ export function Header() {
           <nav className="flex flex-col gap-1 px-2 py-3" aria-label="Mobile">
             <MobileLink label={t('common.categories')} onClick={closeMobileMenu} />
             <MobileLink label={t('common.signIn')} onClick={closeMobileMenu} />
-            <MobileLink label={t('common.wishlist')} onClick={closeMobileMenu} />
-            <MobileLink label={t('common.cart')} onClick={closeMobileMenu} />
+            <MobileLink
+              label={t('common.wishlist')}
+              to="/wishlist"
+              onClick={closeMobileMenu}
+            />
+            <MobileLink
+              label={t('common.cart')}
+              to="/cart"
+              onClick={closeMobileMenu}
+            />
           </nav>
         </div>
       </div>
@@ -147,17 +150,26 @@ export function Header() {
 
 function MobileLink({
   label,
+  to,
   onClick,
 }: {
   label: string;
+  to?: string;
   onClick: () => void;
 }) {
+  const className =
+    'rounded-md px-3 py-3 text-start text-sm font-medium text-text hover:bg-bg-subtle';
+
+  if (to) {
+    return (
+      <AppLink to={to} onClick={onClick} className={`${className} block no-underline`}>
+        {label}
+      </AppLink>
+    );
+  }
+
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="rounded-md px-3 py-3 text-start text-sm font-medium text-text hover:bg-bg-subtle"
-    >
+    <button type="button" onClick={onClick} className={className}>
       {label}
     </button>
   );

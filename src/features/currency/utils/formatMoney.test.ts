@@ -32,4 +32,9 @@ describe('formatMoney', () => {
     expect(formatMoney(12.5, 'USD')).toBe('$0.40');
     spy.mockRestore();
   });
+
+  it('falls back for unknown currency codes', () => {
+    expect(convertFromBase(10, 'XYZ' as never)).toBe(10);
+    expect(formatMoney(10, 'XYZ' as never)).toContain('XYZ');
+  });
 });

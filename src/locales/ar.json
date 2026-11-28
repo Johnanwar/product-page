@@ -22,6 +22,13 @@
   "breadcrumb": {
     "home": "الرئيسية"
   },
+  "notFound": {
+    "code": "404",
+    "title": "الصفحة غير موجودة",
+    "message": "المنتج أو الصفحة التي تبحث عنها غير متاحة. ربما تم نقلها أو أن الرابط غير صحيح.",
+    "backHome": "العودة للرئيسية"
+  },
+
   "product": {
     "brandFallback": "جون لويس أني داي",
     "description": "الوصف:",
@@ -39,7 +46,18 @@
     "gallery": "صور المنتج",
     "viewImage": "عرض الصورة {{index}}",
     "prevImage": "الصورة السابقة",
-    "nextImage": "الصورة التالية"
+    "nextImage": "الصورة التالية",
+    "shareWhatsapp": "واتساب",
+    "shareFacebook": "فيسبوك",
+    "shareX": "X",
+    "copyLink": "نسخ الرابط",
+    "linkCopied": "تم نسخ الرابط",
+
+    "wishlistEmpty": "قائمة المفضلة فارغة.",
+
+    "clearWishlist": "مسح المفضلة",
+    "addedToWishlist": "تمت الإضافة إلى المفضلة",
+    "removedFromWishlist": "تمت الإزالة من المفضلة"
   },
   "cart": {
     "title": "سلتك",
@@ -47,10 +65,13 @@
     "emptyCta": "متابعة التسوق",
     "subtotal": "المجموع الفرعي",
     "remove": "إزالة",
+    "clearAll": "مسح الكل",
+    "viewCart": "عرض السلة",
     "quantity": "الكمية",
     "increase": "زيادة الكمية",
     "decrease": "تقليل الكمية"
   },
+
   "related": {
     "title": "منتجات ذات صلة",
     "popularTitle": "الأكثر رواجاً هذا الأسبوع"

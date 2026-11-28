@@ -1,4 +1,5 @@
 export * from './ProductGallery';
+export * from './ProductShareMenu';
 export * from './ProductInfo';
 export * from './ProductPrice';
 export * from './ProductDescription';

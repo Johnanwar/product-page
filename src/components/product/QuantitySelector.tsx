@@ -1,4 +1,6 @@
+import { useId } from 'react';
 import { useTranslation } from 'features/i18n/hooks/useTranslation';
+import { useSpinButtonKeys } from 'hooks/useSpinButtonKeys';
 
 interface QuantitySelectorProps {
   value: number;
@@ -16,12 +18,21 @@ export function QuantitySelector({
   hidden,
 }: QuantitySelectorProps) {
   const { t } = useTranslation();
+  const labelId = useId();
+  const onSpinKeyDown = useSpinButtonKeys({ value, min, max, onChange });
+
   if (hidden) return null;
 
   return (
     <div className="flex items-center gap-4">
-      <span className="text-sm font-semibold text-text">{t('cart.quantity')}</span>
-      <div className="inline-flex items-center overflow-hidden rounded-md border border-border">
+      <span id={labelId} className="text-sm font-semibold text-text">
+        {t('cart.quantity')}
+      </span>
+      <div
+        className="inline-flex items-center overflow-hidden rounded-md border border-border"
+        role="group"
+        aria-labelledby={labelId}
+      >
         <button
           type="button"
           aria-label={t('cart.decrease')}
@@ -31,7 +42,16 @@ export function QuantitySelector({
         >
           −
         </button>
-        <span className="min-w-10 text-center text-sm font-medium tabular-nums">
+        <span
+          role="spinbutton"
+          tabIndex={0}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={value}
+          aria-label={t('cart.quantity')}
+          className="min-w-10 text-center text-sm font-medium tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-black/20"
+          onKeyDown={onSpinKeyDown}
+        >
           {value}
         </span>
         <button

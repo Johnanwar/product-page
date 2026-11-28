@@ -10,9 +10,17 @@ export class ApiError extends Error {
   }
 }
 
+type ParamValue =
+  | string
+  | number
+  | boolean
+  | Array<string | number>
+  | undefined
+  | null;
+
 interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown;
-  params?: Record<string, string | number | boolean | undefined | null>;
+  params?: Record<string, ParamValue>;
 }
 
 function buildUrl(
@@ -28,6 +36,13 @@ function buildUrl(
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
       if (value === undefined || value === null || value === '') return;
+      if (Array.isArray(value)) {
+        value.forEach((entry) => {
+          if (entry === undefined || entry === null || entry === '') return;
+          url.searchParams.append(key, String(entry));
+        });
+        return;
+      }
       url.searchParams.set(key, String(value));
     });
   }

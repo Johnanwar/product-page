@@ -6,4 +6,8 @@ describe('apiEndpoints', () => {
       'products/slug/store/shoes'
     );
   });
+
+  it('exposes products list path', () => {
+    expect(apiEndpoints.products.list).toBe('external-apps/products');
+  });
 });

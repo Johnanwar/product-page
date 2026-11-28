@@ -76,6 +76,25 @@ describe('apiRequest', () => {
     expect(calledUrl).not.toContain('nil=');
   });
 
+  it('appends repeated array query params', async () => {
+    const fetchMock = jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      headers: { get: () => 'application/json' },
+      json: async () => ({}),
+    } as unknown as Response);
+
+    await apiRequest(baseUrl, 'products', {
+      params: {
+        filter: ['price||gte||10', 'quantity||ne||0'],
+      },
+    });
+
+    const calledUrl = fetchMock.mock.calls[0][0] as string;
+    expect(calledUrl).toContain('filter=price');
+    expect(calledUrl).toContain('filter=quantity');
+  });
+
   it('stringifies json body and sets content-type', async () => {
     const fetchMock = jest.spyOn(global, 'fetch').mockResolvedValue({
       ok: true,

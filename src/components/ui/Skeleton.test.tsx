@@ -17,9 +17,9 @@ describe('Badge / Toast / Tabs smoke', () => {
     expect(getByText('Sale')).toBeInTheDocument();
   });
 
-  it('renders Toast without crash (may return null)', () => {
+  it('renders Toast empty state without crash', () => {
     const { container } = render(<Toast />);
-    expect(container).toBeTruthy();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('renders Tabs without crash (may return null)', () => {
