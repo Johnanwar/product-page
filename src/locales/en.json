@@ -1,0 +1,109 @@
+{
+  "common": {
+    "brand": "JOHN LEWIS & PARTNERS",
+    "search": "Search",
+    "categories": "Categories",
+    "signIn": "Sign in",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "share": "Share",
+    "viewAll": "View All",
+    "seeMore": "See More...",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "errorGeneric": "Something went wrong. Please try again."
+  },
+  "promo": {
+    "message": "New season coming! Discount 10% for all product! Checkout Now!"
+  },
+  "breadcrumb": {
+    "home": "Homepage"
+  },
+  "product": {
+    "description": "Description:",
+    "color": "Color",
+    "size": "Size",
+    "viewSizeChart": "View Size Chart",
+    "addToCart": "Add To Cart",
+    "checkoutNow": "Checkout Now",
+    "deliveryTerms": "Delivery T&C",
+    "sold": "{{count}} Sold",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "selectOptions": "Please select all options",
+    "addedToCart": "Added to cart"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "emptyCta": "Continue shopping",
+    "subtotal": "Subtotal",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity"
+  },
+  "related": {
+    "title": "Related Product",
+    "popularTitle": "Popular this week"
+  },
+  "reviews": {
+    "title": "Product Reviews",
+    "listsTitle": "Review Lists",
+    "filterTitle": "Reviews Filter",
+    "rating": "Rating",
+    "topics": "Review Topics",
+    "all": "All Reviews",
+    "withMedia": "With Photo & Video",
+    "withDescription": "With Description",
+    "helpful": "Helpful",
+    "noReviews": "No reviews yet",
+    "topicsList": {
+      "quality": "Product Quality",
+      "seller": "Seller Services",
+      "price": "Product Price",
+      "shipment": "Shipment",
+      "match": "Match with Description"
+    }
+  },
+  "footer": {
+    "newsletterPlaceholder": "Get latest offers to your inbox",
+    "shop": "Shop",
+    "information": "Information",
+    "company": "Company",
+    "myAccount": "My account",
+    "login": "Login",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "shippingPolicy": "Shipping Policy",
+    "returns": "Returns & Refunds",
+    "cookies": "Cookies Policy",
+    "faq": "Frequently asked",
+    "about": "About us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "contact": "Contact Us",
+    "copyright": "© John Lewis plc 2001 - 2024",
+    "language": "Language",
+    "currency": "Currency",
+    "subscribe": "Subscribe",
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "twitter": "X",
+      "email": "Email"
+    }
+  },
+  "locale": {
+    "en": "English",
+    "ar": "Arabic"
+  },
+  "currency": {
+    "USD": "USD",
+    "GBP": "GBP",
+    "EGP": "EGP",
+    "EUR": "EUR"
+  }
+}

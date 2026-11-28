@@ -1,0 +1,109 @@
+{
+  "common": {
+    "brand": "جون لويس آند بارتنرز",
+    "search": "بحث",
+    "categories": "التصنيفات",
+    "signIn": "تسجيل الدخول",
+    "wishlist": "المفضلة",
+    "cart": "السلة",
+    "menu": "القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "share": "مشاركة",
+    "viewAll": "عرض الكل",
+    "seeMore": "المزيد...",
+    "loading": "جاري التحميل...",
+    "retry": "إعادة المحاولة",
+    "errorGeneric": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+  },
+  "promo": {
+    "message": "موسم جديد قادم! خصم 10% على جميع المنتجات! تسوق الآن!"
+  },
+  "breadcrumb": {
+    "home": "الرئيسية"
+  },
+  "product": {
+    "description": "الوصف:",
+    "color": "اللون",
+    "size": "المقاس",
+    "viewSizeChart": "جدول المقاسات",
+    "addToCart": "أضف إلى السلة",
+    "checkoutNow": "إتمام الشراء",
+    "deliveryTerms": "شروط التوصيل",
+    "sold": "{{count}} مبيع",
+    "inStock": "متوفر",
+    "outOfStock": "غير متوفر",
+    "selectOptions": "يرجى اختيار جميع الخيارات",
+    "addedToCart": "تمت الإضافة إلى السلة"
+  },
+  "cart": {
+    "title": "سلتك",
+    "empty": "سلتك فارغة",
+    "emptyCta": "متابعة التسوق",
+    "subtotal": "المجموع الفرعي",
+    "remove": "إزالة",
+    "quantity": "الكمية",
+    "increase": "زيادة الكمية",
+    "decrease": "تقليل الكمية"
+  },
+  "related": {
+    "title": "منتجات ذات صلة",
+    "popularTitle": "الأكثر رواجاً هذا الأسبوع"
+  },
+  "reviews": {
+    "title": "تقييمات المنتج",
+    "listsTitle": "قائمة التقييمات",
+    "filterTitle": "تصفية التقييمات",
+    "rating": "التقييم",
+    "topics": "مواضيع التقييم",
+    "all": "كل التقييمات",
+    "withMedia": "مع صور وفيديو",
+    "withDescription": "مع وصف",
+    "helpful": "مفيد",
+    "noReviews": "لا توجد تقييمات بعد",
+    "topicsList": {
+      "quality": "جودة المنتج",
+      "seller": "خدمات البائع",
+      "price": "سعر المنتج",
+      "shipment": "الشحن",
+      "match": "مطابقة الوصف"
+    }
+  },
+  "footer": {
+    "newsletterPlaceholder": "احصل على أحدث العروض في بريدك",
+    "shop": "التسوق",
+    "information": "معلومات",
+    "company": "الشركة",
+    "myAccount": "حسابي",
+    "login": "تسجيل الدخول",
+    "wishlist": "المفضلة",
+    "cart": "السلة",
+    "shippingPolicy": "سياسة الشحن",
+    "returns": "الإرجاع والاسترداد",
+    "cookies": "سياسة ملفات الارتباط",
+    "faq": "الأسئلة الشائعة",
+    "about": "من نحن",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام",
+    "contact": "اتصل بنا",
+    "copyright": "© جون لويس بي إل سي 2001 - 2024",
+    "language": "اللغة",
+    "currency": "العملة",
+    "subscribe": "اشترك",
+    "social": {
+      "facebook": "فيسبوك",
+      "instagram": "إنستغرام",
+      "twitter": "إكس",
+      "email": "البريد"
+    }
+  },
+  "locale": {
+    "en": "الإنجليزية",
+    "ar": "العربية"
+  },
+  "currency": {
+    "USD": "دولار",
+    "GBP": "جنيه إسترليني",
+    "EGP": "جنيه مصري",
+    "EUR": "يورو"
+  }
+}
