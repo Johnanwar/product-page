@@ -2,7 +2,9 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 import { ProductDetailsSection } from 'components/product/ProductDetailsSection';
+import { Toast } from 'components/ui/Toast';
 import { useCartStore } from 'features/cart/store/cartStore';
+import { useUiStore } from 'features/ui/store/uiStore';
 import { makeProduct } from 'test-utils/fixtures';
 import { renderWithProviders } from 'test-utils/renderWithProviders';
 
@@ -17,7 +19,8 @@ const { useProduct } = jest.requireMock('features/product/hooks/useProduct') as 
 describe('ProductDetailsSection', () => {
   beforeEach(() => {
     localStorage.clear();
-    useCartStore.setState({ items: [], isOpen: false });
+    useCartStore.setState({ items: [] });
+    useUiStore.setState({ toast: null });
     useProduct.mockReset();
   });
 
@@ -55,7 +58,7 @@ describe('ProductDetailsSection', () => {
     expect(await screen.findByText('Not Found Page')).toBeInTheDocument();
   });
 
-  it('adds product to cart', async () => {
+  it('adds product to cart and shows toast', async () => {
     useProduct.mockReturnValue({
       data: makeProduct(),
       isLoading: false,
@@ -64,15 +67,24 @@ describe('ProductDetailsSection', () => {
       isFetching: false,
     });
 
-    renderWithProviders(<ProductDetailsSection />);
+    renderWithProviders(
+      <>
+        <ProductDetailsSection />
+        <Toast />
+      </>
+    );
 
     expect(await screen.findByRole('heading', { name: 'Test Product' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /add to cart/i }));
 
     await waitFor(() => {
       expect(useCartStore.getState().items).toHaveLength(1);
-      expect(useCartStore.getState().isOpen).toBe(true);
     });
+    expect(screen.getByText(/added to cart/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /view cart/i })).toHaveAttribute(
+      'href',
+      '/cart'
+    );
   });
 
   it('adds product without variants matrix', async () => {

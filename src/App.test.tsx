@@ -5,7 +5,7 @@ import { useCartStore } from 'features/cart/store/cartStore';
 
 beforeEach(() => {
   localStorage.clear();
-  useCartStore.setState({ items: [], isOpen: false });
+  useCartStore.setState({ items: [] });
   mockProductFetch();
 });
 

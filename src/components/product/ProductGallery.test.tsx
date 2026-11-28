@@ -44,11 +44,10 @@ describe('ProductGallery', () => {
     );
   });
 
-  it('supports keyboard navigation and share fallback', async () => {
-    const writeText = jest.fn();
+  it('supports keyboard navigation and share menu copy', async () => {
+    const writeText = jest.fn().mockResolvedValue(undefined);
     Object.assign(navigator, {
       clipboard: { writeText },
-      share: undefined,
     });
 
     render(<ProductGallery images={images} alt="Boot" />);
@@ -67,13 +66,13 @@ describe('ProductGallery', () => {
     );
 
     await userEvent.click(screen.getByRole('button', { name: /^share$/i }));
+    expect(screen.getByRole('menu', { name: /^share$/i })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('menuitem', { name: /copy link/i }));
     expect(writeText).toHaveBeenCalled();
   });
 
-  it('uses native share when available and toggles wishlist', async () => {
-    const share = jest.fn().mockResolvedValue(undefined);
+  it('toggles wishlist from gallery control', async () => {
     const onToggleWishlist = jest.fn();
-    Object.assign(navigator, { share });
 
     render(
       <ProductGallery
@@ -83,8 +82,6 @@ describe('ProductGallery', () => {
         onToggleWishlist={onToggleWishlist}
       />
     );
-    await userEvent.click(screen.getByRole('button', { name: /^share$/i }));
-    expect(share).toHaveBeenCalled();
 
     await userEvent.click(screen.getByRole('button', { name: /wishlist/i }));
     expect(onToggleWishlist).toHaveBeenCalled();

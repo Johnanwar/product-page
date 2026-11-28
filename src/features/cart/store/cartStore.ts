@@ -5,14 +5,10 @@ import { CartItem } from 'features/cart/types';
 
 interface CartState {
   items: CartItem[];
-  isOpen: boolean;
   addItem: (item: Omit<CartItem, 'lineId'> & { lineId?: string }) => void;
   removeItem: (lineId: string) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
   clearCart: () => void;
-  openCart: () => void;
-  closeCart: () => void;
-  toggleCart: () => void;
 }
 
 const buildLineId = (productId: string, variantId: string | null) =>
@@ -22,10 +18,10 @@ export const useCartStore = create<CartState>()(
   persist(
     immer((set) => ({
       items: [],
-      isOpen: false,
       addItem: (payload) =>
         set((state) => {
-          const lineId = payload.lineId ?? buildLineId(payload.productId, payload.variantId);
+          const lineId =
+            payload.lineId ?? buildLineId(payload.productId, payload.variantId);
           const existing = state.items.find((item) => item.lineId === lineId);
           if (existing) {
             const nextQty = existing.quantity + payload.quantity;
@@ -53,18 +49,6 @@ export const useCartStore = create<CartState>()(
       clearCart: () =>
         set((state) => {
           state.items = [];
-        }),
-      openCart: () =>
-        set((state) => {
-          state.isOpen = true;
-        }),
-      closeCart: () =>
-        set((state) => {
-          state.isOpen = false;
-        }),
-      toggleCart: () =>
-        set((state) => {
-          state.isOpen = !state.isOpen;
         }),
     })),
     {

@@ -47,9 +47,12 @@
     "viewImage": "عرض الصورة {{index}}",
     "prevImage": "الصورة السابقة",
     "nextImage": "الصورة التالية",
-    "shareNative": "مشاركة…",
     "shareWhatsapp": "واتساب",
+    "shareFacebook": "فيسبوك",
+    "shareX": "X",
     "copyLink": "نسخ الرابط",
+    "linkCopied": "تم نسخ الرابط",
+
     "wishlistEmpty": "قائمة المفضلة فارغة.",
 
     "clearWishlist": "مسح المفضلة",
@@ -62,10 +65,13 @@
     "emptyCta": "متابعة التسوق",
     "subtotal": "المجموع الفرعي",
     "remove": "إزالة",
+    "clearAll": "مسح الكل",
+    "viewCart": "عرض السلة",
     "quantity": "الكمية",
     "increase": "زيادة الكمية",
     "decrease": "تقليل الكمية"
   },
+
   "related": {
     "title": "منتجات ذات صلة",
     "popularTitle": "الأكثر رواجاً هذا الأسبوع"

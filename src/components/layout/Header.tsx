@@ -136,7 +136,11 @@ export function Header() {
               to="/wishlist"
               onClick={closeMobileMenu}
             />
-            <MobileLink label={t('common.cart')} onClick={closeMobileMenu} />
+            <MobileLink
+              label={t('common.cart')}
+              to="/cart"
+              onClick={closeMobileMenu}
+            />
           </nav>
         </div>
       </div>

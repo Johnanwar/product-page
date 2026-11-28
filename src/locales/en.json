@@ -47,9 +47,12 @@
     "viewImage": "View image {{index}}",
     "prevImage": "Previous image",
     "nextImage": "Next image",
-    "shareNative": "Share…",
     "shareWhatsapp": "WhatsApp",
+    "shareFacebook": "Facebook",
+    "shareX": "X",
     "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+
     "wishlistEmpty": "Your wishlist is empty.",
 
     "clearWishlist": "Clear wishlist",
@@ -62,10 +65,13 @@
     "emptyCta": "Continue shopping",
     "subtotal": "Subtotal",
     "remove": "Remove",
+    "clearAll": "Clear all",
+    "viewCart": "View cart",
     "quantity": "Quantity",
     "increase": "Increase quantity",
     "decrease": "Decrease quantity"
   },
+
   "related": {
     "title": "Related Product",
     "popularTitle": "Popular this week"

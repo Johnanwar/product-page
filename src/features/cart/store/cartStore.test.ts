@@ -9,7 +9,7 @@ import { makeCartItem } from 'test-utils/fixtures';
 describe('cartStore', () => {
   beforeEach(() => {
     localStorage.clear();
-    useCartStore.setState({ items: [], isOpen: false });
+    useCartStore.setState({ items: [] });
   });
 
   it('adds a new item', () => {
@@ -61,17 +61,8 @@ describe('cartStore', () => {
     expect(useCartStore.getState().items).toHaveLength(0);
   });
 
-  it('clears cart and toggles drawer', () => {
+  it('clears cart', () => {
     useCartStore.getState().addItem(makeCartItem());
-    useCartStore.getState().openCart();
-    expect(useCartStore.getState().isOpen).toBe(true);
-
-    useCartStore.getState().closeCart();
-    expect(useCartStore.getState().isOpen).toBe(false);
-
-    useCartStore.getState().toggleCart();
-    expect(useCartStore.getState().isOpen).toBe(true);
-
     useCartStore.getState().clearCart();
     expect(useCartStore.getState().items).toHaveLength(0);
   });

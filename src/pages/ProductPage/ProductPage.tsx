@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Footer, Header, PromoBanner } from 'components/layout';
-import { CartDrawer } from 'components/cart';
 import { ProductDetailsSection } from 'components/product/ProductDetailsSection';
 import { PopularProducts, RelatedProducts } from 'components/related';
 import { ReviewsSection } from 'components/reviews';
@@ -34,7 +33,6 @@ export function ProductPage() {
       </main>
 
       <Footer />
-      <CartDrawer />
     </div>
   );
 }

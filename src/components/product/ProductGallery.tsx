@@ -9,8 +9,8 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   HeartIcon,
-  ShareIcon,
 } from 'components/ui/icons';
+import { ProductShareMenu } from 'components/product/ProductShareMenu';
 import { GalleryImage } from 'features/product/types';
 import { useTranslation } from 'features/i18n/hooks/useTranslation';
 import { cn } from 'lib/cn';
@@ -77,14 +77,8 @@ export function ProductGallery({
     }
   };
 
-  const share = async () => {
-    const url = window.location.href;
-    if (navigator.share) {
-      await navigator.share({ title: alt, url });
-      return;
-    }
-    await navigator.clipboard?.writeText(url);
-  };
+  const shareUrl =
+    typeof window !== 'undefined' ? window.location.href : '';
 
   return (
     <div className="flex w-full flex-col gap-5">
@@ -102,7 +96,7 @@ export function ProductGallery({
         onMouseMove={onMouseMove}
         onClick={() => setZooming((prev) => !prev)}
       >
-        <div className="aspect-[4/5] w-full">
+        <div className="aspect-[4/5] w-4/5 overflow-hidden">
           <img
             key={current.id}
             src={current.src}
@@ -117,9 +111,7 @@ export function ProductGallery({
         </div>
 
         <div className="absolute end-3 top-3 z-10 flex flex-col gap-2">
-          <GalleryIconButton label={t('common.share')} onClick={share}>
-            <ShareIcon />
-          </GalleryIconButton>
+          <ProductShareMenu title={alt} url={shareUrl} />
           <GalleryIconButton
             label={t('common.wishlist')}
             pressed={wishlistActive}

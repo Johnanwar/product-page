@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { Breadcrumbs } from 'components/layout/Breadcrumbs';
 import { ProductActions } from 'components/product/ProductActions';
 import { ProductDescription } from 'components/product/ProductDescription';
@@ -23,10 +23,12 @@ import {
 } from 'features/product/utils/availability';
 import { buildGalleryImages } from 'features/product/utils/gallery';
 import { useTranslation } from 'features/i18n/hooks/useTranslation';
+import { useUiStore } from 'features/ui/store/uiStore';
 import { useWishlistStore } from 'features/wishlist/store/wishlistStore';
 
 export function ProductDetailsSection() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { data: product, isLoading, isError } = useProduct();
   const defaultSelection = useMemo(
     () => (product ? getDefaultSelection(product) : undefined),
@@ -34,7 +36,7 @@ export function ProductDetailsSection() {
   );
   const selection = useVariantSelection(product, defaultSelection);
   const addItem = useCartStore((state) => state.addItem);
-  const openCart = useCartStore((state) => state.openCart);
+  const showToast = useUiStore((state) => state.showToast);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
   const wishlistActive = useWishlistStore((state) =>
     product ? state.items.some((item) => item.productId === product.id) : false
@@ -83,21 +85,21 @@ export function ProductDetailsSection() {
     { label: product.name },
   ];
 
-  const handleAdd = () => {
+  const buildCartItem = () => {
     if (!selection.canAddToCart || !selection.price) {
       setShowValidation(true);
-      return;
+      return null;
     }
 
     if (product.variants.length > 0 && !selection.selectedVariant) {
       setShowValidation(true);
-      return;
+      return null;
     }
 
     const stockCap = selection.selectedVariant?.quantity ?? product.quantity;
     const maxQuantity = product.track_stock ? stockCap : 99;
 
-    addItem({
+    return {
       productId: product.id,
       variantId: selection.selectedVariant?.id ?? null,
       slug: product.slug,
@@ -110,10 +112,29 @@ export function ProductDetailsSection() {
       quantity: selection.quantity,
       maxQuantity,
       selectedVariations: selection.selected,
-    });
+    };
+  };
 
+  const handleAdd = () => {
+    const item = buildCartItem();
+    if (!item) return;
+
+    addItem(item);
     setShowValidation(false);
-    openCart();
+    showToast({
+      message: t('product.addedToCart'),
+      actionLabel: t('cart.viewCart'),
+      actionTo: '/cart',
+    });
+  };
+
+  const handleCheckout = () => {
+    const item = buildCartItem();
+    if (!item) return;
+
+    addItem(item);
+    setShowValidation(false);
+    navigate('/cart');
   };
 
   const handleWishlist = () => {
@@ -161,7 +182,7 @@ export function ProductDetailsSection() {
           <ProductActions
             canAddToCart={selection.canAddToCart}
             onAddToCart={handleAdd}
-            onCheckout={handleAdd}
+            onCheckout={handleCheckout}
             validationMessage={
               showValidation && !selection.isComplete
                 ? t('product.selectOptions')
