@@ -13,7 +13,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={onSubmit} className="w-full max-w-sm">
-      <div className="flex items-end gap-2 border-b border-text pb-1">
+      <div className="flex items-end gap-2 border-b border-text">
         <input
           type="email"
           required
@@ -25,7 +25,7 @@ export function NewsletterForm() {
         />
         <button
           type="submit"
-          className="flex h-9 w-9 shrink-0 items-center justify-center bg-black text-text-inverse"
+          className="flex h-9 w-9 shrink-0 items-center rounded-md justify-center bg-black text-text-inverse"
           aria-label={t('footer.subscribe')}
         >
           <ChevronRightIcon className={dir === 'rtl' ? 'rotate-180' : undefined} />

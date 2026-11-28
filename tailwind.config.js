@@ -15,25 +15,18 @@ module.exports = {
         surface: 'var(--color-surface)',
         text: {
           DEFAULT: 'var(--color-text)',
+          heading: 'var(--color-text-heading)',
           secondary: 'var(--color-text-secondary)',
           muted: 'var(--color-text-muted)',
           inverse: 'var(--color-text-inverse)',
         },
-        border: {
-          DEFAULT: 'var(--color-border)',
-          strong: 'var(--color-border-strong)',
-          dashed: 'var(--color-border-dashed)',
-        },
-        rating: {
-          DEFAULT: 'var(--color-rating)',
-          strong: 'var(--color-rating-strong)',
-        },
+        border: 'var(--color-border)',
+        rating: 'var(--color-rating)',
         promo: 'var(--color-promo)',
         badge: 'var(--color-badge)',
       },
       fontFamily: {
         sans: ['var(--font-sans)'],
-        brand: ['var(--font-brand)'],
       },
       fontSize: {
         xs: ['var(--text-xs)', { lineHeight: 'var(--leading-normal)' }],

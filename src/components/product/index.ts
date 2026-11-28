@@ -4,5 +4,5 @@ export * from './ProductPrice';
 export * from './ProductDescription';
 export * from './VariationSelector';
 export * from './QuantitySelector';
-export * from './AddToCartButton';
 export * from './ProductActions';
+export * from './ProductDetailsSection';

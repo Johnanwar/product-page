@@ -16,13 +16,11 @@ export function formatMoney(
   const symbol = meta?.symbol ?? currency;
 
   try {
-    return new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', {
-      style: 'currency',
-      currency,
-      currencyDisplay: 'symbol',
+    const amount = new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en-GB', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(converted);
+    return `${symbol}${amount}`;
   } catch {
     return `${symbol}${converted.toFixed(2)}`;
   }

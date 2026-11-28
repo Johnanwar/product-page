@@ -6,5 +6,5 @@ export interface CurrencyOption {
   labelKey: string;
 }
 
-/** API prices are treated as this base currency before conversion. */
+/** EasyOrders product prices are treated as EGP by default. */
 export const BASE_CURRENCY: CurrencyCode = 'EGP';

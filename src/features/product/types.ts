@@ -1,3 +1,9 @@
+export interface GalleryImage {
+  id: string;
+  thumb: string;
+  src: string;
+}
+
 export interface VariationProp {
   id: string;
   name: string;
@@ -9,7 +15,7 @@ export interface ProductVariation {
   id: string;
   name: string;
   product_id: string;
-  type: 'image' | 'button' | string;
+  type: 'image' | 'button' | 'color' | string;
   props: VariationProp[];
 }
 

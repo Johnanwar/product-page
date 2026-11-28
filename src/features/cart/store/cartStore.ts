@@ -79,3 +79,5 @@ export const selectCartItemCount = (state: CartState) =>
 
 export const selectCartSubtotal = (state: CartState) =>
   state.items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+
+export const selectCartIsEmpty = (state: CartState) => state.items.length === 0;
